@@ -16,6 +16,11 @@ app.use(cors({
 app.use(express.json())
 app.use(express.urlencoded({ extended: true }))
 
+// Root Route
+app.get('/', (req, res) => {
+  res.json({ message: 'ได้', status: 'success' })
+})
+
 // Health Check
 app.get('/health', (req, res) => {
   res.json({ status: 'OK', message: 'Selfcare Backend API is running' })
